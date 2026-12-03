@@ -33,25 +33,51 @@ Save links and images while you browse, from the toolbar or the right-click menu
 
 ---
 
-## 🤖 MCP Server
+## 🤖 MCP: connect an AI assistant
 
-Connect an AI assistant to your NotifyLearn account. The assistant can save and read your links and images, manage tags and reminders, share items, and check notifications:
+There are two ways to connect an assistant to your NotifyLearn account. Both let the assistant save and read your links and images, manage tags and reminders, share items, and check notifications.
 
-- **Saving:** `add_links`, `add_images` (local files by path), `preview_link`
+### Tools (both options)
+
+- **Saving:** `add_links`, `add_images` (npm package: local files by path; hosted connector: image URL or base64), `preview_link`
 - **Reading:** `get_history`, `get_images`, `get_item`, `get_stats`, `get_image_stats`
 - **Editing:** `update_item` (tags, reminders, read state, image captions), `delete_item`
 - **Sharing:** `share_item`, `get_share`, `unshare_item`, `claim_share`, `get_share_stats`
 - **Reminders and notifications:** `list_reminders`, `get_notifications`, `mark_notifications_opened`, `get_notification_preferences`, `set_notification_preferences`
 - **Tags:** `list_tags`, `list_image_tags`, `create_tag`, `rename_tag`, `delete_tag`
-- **Login:** `login_to_notifylearn` (the token is saved in plain text in `~/.notifylearn.yaml` on your computer, not shown in the chat)
+- **Login:** `login_to_notifylearn` (npm package only; the token is saved in plain text in `~/.notifylearn.yaml` on your computer, not shown in the chat)
 
 Tools that delete or change data (such as `delete_item` and `delete_tag`) act on your real account. The assistant you connect decides how it uses your data, under its own provider's policies.
+
+### Option A: Hosted connector (Claude on web and mobile, and other MCP clients)
+
+Nothing to install. Add a custom connector with this URL:
+
+```
+https://notifylearn.akshilmy.com/mcp
+```
+
+In claude.ai: **Settings → Connectors → Add custom connector**. You are sent to a NotifyLearn consent page where you sign in and choose what the assistant may do:
+
+| Permission | Allows |
+|---|---|
+| Read (always on) | View saved links, images, tags, reminders, notifications, share links and statistics |
+| Save and edit | Save links and images, change tags, reminders and read state, create share links, update notification settings |
+| Delete | Permanently delete items and tags, and stop sharing items |
+
+- Access tokens last 1 hour and refresh tokens 90 days. Disconnect any time from **Connected apps** in the web app, which revokes the connection.
+- `add_images` takes an `image_url` (public https) or `image_base64`, not local file paths. There is no `login_to_notifylearn` tool because sign-in uses the consent page.
+- Deleting and unsharing need `confirm: true` and act on your real account.
+
+### Option B: npm package (Claude Code, Claude Desktop and other local clients)
+
+Runs on your computer.
 
 [![npm version](https://img.shields.io/npm/v/notify-learn-mcp.svg)](https://www.npmjs.com/package/notify-learn-mcp)
 
 Requires Node.js. The commands below use `npx`, so no separate install is needed.
 
-### 1️⃣ Claude Code
+#### Claude Code
 
 Add it with one command:
 
@@ -59,7 +85,7 @@ Add it with one command:
 claude mcp add notifylearn -- npx -y notify-learn-mcp
 ```
 
-### 2️⃣ Claude Desktop
+#### Claude Desktop
 
 Edit your `claude_desktop_config.json` file and add this (merge it into the existing `mcpServers` object if you already have one):
 
@@ -74,7 +100,7 @@ Edit your `claude_desktop_config.json` file and add this (merge it into the exis
 }
 ```
 
-### Other MCP clients
+#### Other MCP clients
 
 Any client that can run a stdio MCP server can use the command `npx -y notify-learn-mcp`. Setup steps differ by client.
 
