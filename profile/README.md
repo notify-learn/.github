@@ -108,7 +108,7 @@ Any client that can run a stdio MCP server can use the command `npx -y notify-le
 
 ## 🙌 Need Help?
 
-Questions, feedback or a data request? Email **support@akshilmy.com**, or join the conversation in the [Early Access Group](https://groups.google.com/g/notify-learn-early-access).
+Questions, feedback or a data request? Email **akshilmy.19+support@gmail.com**, or join the conversation in the [Early Access Group](https://groups.google.com/g/notify-learn-early-access).
 
 ## 📄 Legal
 
